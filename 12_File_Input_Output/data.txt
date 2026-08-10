@@ -1,0 +1,9 @@
+Hi, I am Hong
+I am now studying python
+- variables and data type
+- if
+- iteration
+- list, tuple, dict, set
+- string
+- function
+- file input&output

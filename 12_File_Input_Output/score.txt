@@ -1,0 +1,6 @@
+id, name, score
+1,kuk,90
+2,hyeon,80
+3,park,86
+4,kim,92
+5,Lee,60

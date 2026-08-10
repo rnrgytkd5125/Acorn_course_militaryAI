@@ -1,0 +1,150 @@
+'''
+BaseException
+ ├── BaseExceptionGroup
+ ├── GeneratorExit
+ ├── KeyboardInterrupt
+ ├── SystemExit
+ └── Exception
+      ├── ArithmeticError
+      │    ├── FloatingPointError
+      │    ├── OverflowError
+      │    └── ZeroDivisionError
+      ├── AssertionError
+      ├── AttributeError
+      ├── BufferError
+      ├── EOFError
+      ├── ExceptionGroup [BaseExceptionGroup]
+      ├── ImportError
+      │    └── ModuleNotFoundError
+      ├── LookupError
+      │    ├── IndexError
+      │    └── KeyError
+      ├── MemoryError
+      ├── NameError
+      │    └── UnboundLocalError
+      ├── OSError
+      │    ├── BlockingIOError
+      │    ├── ChildProcessError
+      │    ├── ConnectionError
+      │    │    ├── BrokenPipeError
+      │    │    ├── ConnectionAbortedError
+      │    │    ├── ConnectionRefusedError
+      │    │    └── ConnectionResetError
+      │    ├── FileExistsError
+      │    ├── FileNotFoundError
+      │    ├── InterruptedError
+      │    ├── IsADirectoryError
+      │    ├── NotADirectoryError
+      │    ├── PermissionError
+      │    ├── ProcessLookupError
+      │    └── TimeoutError
+      ├── ReferenceError
+      ├── RuntimeError
+      │    ├── NotImplementedError
+      │    ├── PythonFinalizationError
+      │    └── RecursionError
+      ├── StopAsyncIteration
+      ├── StopIteration
+      ├── SyntaxError
+      │    └── IndentationError
+      │         └── TabError
+      ├── SystemError
+      ├── TypeError
+      ├── ValueError
+      │    └── UnicodeError
+      │         ├── UnicodeDecodeError
+      │         ├── UnicodeEncodeError
+      │         └── UnicodeTranslateError
+      └── Warning
+           ├── BytesWarning
+           ├── DeprecationWarning
+           ├── EncodingWarning
+           ├── FutureWarning
+           ├── ImportWarning
+           ├── PendingDeprecationWarning
+           ├── ResourceWarning
+           ├── RuntimeWarning
+           ├── SyntaxWarning
+           ├── UnicodeWarning
+           └── UserWarning
+'''
+# ========================================
+# EXCEPTION HANDLING - BEST PRACTICES
+# ========================================
+
+# try:
+#     # Some risky code
+# except: Error:
+#   return       
+# else:
+    # not error func()
+# function:
+    # run terminal no matter it's error or not.
+
+a = int(input(''))
+b = int(input(''))
+
+try:
+    result = a/b
+except Exception as e:
+    print(f'error: {e}')
+else:
+    print(f'{result}')
+
+
+# 1. Simple try-except:
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+
+# 2. Multiple exceptions: except will be operated just one!
+try:
+    number = int(input("Enter number: "))
+    result = 10 / number
+except ValueError:
+    print("Invalid number format")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+
+# 3. With finally (always executes):
+try:
+    file = open("data.txt", "r")
+    content = file.read()
+except FileNotFoundError:
+    print("File not found")
+finally:
+    print("Cleanup code runs regardless")
+
+
+# 4. Catch all exceptions:
+try:
+    # Some risky code
+    pass
+except Exception as e:
+    print(f"Error occurred: {e}")
+
+
+# 5. Complete safe function example:
+def safe_divide(a, b):
+    try:
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            raise TypeError("Both arguments must be numbers")
+        if b == 0:
+            raise ZeroDivisionError("Cannot divide by zero")
+        result = a / b
+        return result
+    except TypeError as e:
+        print(f"Type Error: {e}")
+        return None
+    except ZeroDivisionError as e:
+        print(f"Math Error: {e}")
+        return None
+    finally:
+        print("Operation complete")
+
+print(safe_divide(10, 2))    # Output: 5.0
+print(safe_divide(10, 0))    # Output: None (handled)
+print(safe_divide("10", 2))  # Output: None (handled)
